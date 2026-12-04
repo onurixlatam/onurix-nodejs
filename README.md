@@ -1,5 +1,7 @@
 # Ejemplos de Cliente API de Onurix en Node.js
 
+[![CI](https://github.com/onurixlatam/onurix-nodejs/actions/workflows/ci.yml/badge.svg)](https://github.com/onurixlatam/onurix-nodejs/actions/workflows/ci.yml)
+
 [![Node.js](https://img.shields.io/badge/Node.js-14+-339933?style=flat&logo=node.js&logoColor=white)](https://nodejs.org/)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat)](https://opensource.org/licenses/MIT)

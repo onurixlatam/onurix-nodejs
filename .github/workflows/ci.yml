@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    name: Node.js ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['20', '22']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Verificar sintaxis de los ejemplos
+        run: git ls-files '*.js' ':!:.github/*' | xargs -n1 node --check
+      - name: Ejecutar los ejemplos (sin red, con axios simulado)
+        run: |
+          for f in $(git ls-files '*.js' ':!:.github/*'); do
+            echo "▶ $f"
+            node -r ./.github/ci/mock-axios.js "$f"
+          done

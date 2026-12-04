@@ -1,5 +1,5 @@
 // Ejecutar: npm install axios --save
-const axios = require('axios').defaults;
+const axios = require('axios').default;
 let headers={
      headers:{
           'content-type': 'application/x-www-form-urlencoded',
