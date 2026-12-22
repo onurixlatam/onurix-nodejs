@@ -13,7 +13,7 @@ let data ={
      'retries':'AQUI_NUMERO_DE_INTENTOS'
 }
 
-axios.post('https://www.onurix.com/api/v1/block-phone',data,headers)
+axios.post('https://www.onurix.com/api/v1/call/2fa/send',data,headers)
           .then(resp=>{
                console.log(resp.data);
           }).catch(error=>{

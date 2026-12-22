@@ -2,7 +2,7 @@
 // sin hacer llamadas reales a la API de Onurix.
 const Module = require('module');
 
-const respuesta = () => Promise.resolve({ status: 200, data: { simulado: true } });
+const respuesta = () => Promise.resolve({ status: 200, data: { simulado: true, messages: [], next_page: null } });
 const axios = Object.assign(() => respuesta(), {
   get: respuesta,
   post: respuesta,
